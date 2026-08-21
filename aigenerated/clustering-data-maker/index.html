@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cluster Canvas | Dataset maker</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Cluster Canvas home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>cluster<span>canvas</span></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="status-dot"></span>
+          <span>LOCAL DATA LAB</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">Dataset maker / 01</p>
+          <h1>Shape data.<br /><em>See the pattern.</em></h1>
+          <p class="intro-copy">
+            Generate clean toy datasets or sketch your own clusters directly on
+            the canvas.
+          </p>
+        </section>
+
+        <section class="workspace" aria-label="Dataset maker">
+          <aside class="control-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">01 / source</p>
+                <h2>Choose a starting point</h2>
+              </div>
+              <span class="live-pill"><span></span> live</span>
+            </div>
+
+            <div class="mode-switch" role="tablist" aria-label="Dataset modes">
+              <button
+                class="mode-button active"
+                data-mode="spiral"
+                role="tab"
+                aria-selected="true"
+              >
+                <span class="mode-icon spiral-icon"></span>Spiral
+              </button>
+              <button
+                class="mode-button"
+                data-mode="blobs"
+                role="tab"
+                aria-selected="false"
+              >
+                <span class="mode-icon blob-icon"></span>Gaussian blobs
+              </button>
+              <button
+                class="mode-button"
+                data-mode="paint"
+                role="tab"
+                aria-selected="false"
+              >
+                <span class="mode-icon paint-icon"></span>Paint
+              </button>
+            </div>
+
+            <div class="controls" id="generatedControls">
+              <label class="field">
+                <span
+                  ><span>Points</span
+                  ><output id="pointsValue">420</output></span
+                >
+                <input
+                  id="pointsInput"
+                  type="range"
+                  min="40"
+                  max="1000"
+                  step="10"
+                  value="420"
+                />
+              </label>
+              <label class="field">
+                <span
+                  ><span id="secondaryLabel">Turns</span
+                  ><output id="secondaryValue">2.4</output></span
+                >
+                <input
+                  id="secondaryInput"
+                  type="range"
+                  min="1"
+                  max="4"
+                  step="0.1"
+                  value="2.4"
+                />
+              </label>
+              <label class="field">
+                <span
+                  ><span id="spreadLabel">Noise</span
+                  ><output id="spreadValue">0.12</output></span
+                >
+                <input
+                  id="spreadInput"
+                  type="range"
+                  min="0"
+                  max="0.35"
+                  step="0.01"
+                  value="0.12"
+                />
+              </label>
+              <label class="field">
+                <span
+                  ><span>Labels</span
+                  ><output id="clustersValue">3</output></span
+                >
+                <input
+                  id="clustersInput"
+                  type="range"
+                  min="2"
+                  max="6"
+                  step="1"
+                  value="3"
+                />
+              </label>
+              <div class="gaussian-help hidden" id="gaussianHelp">
+                <span class="center-handle-icon"></span>
+                <p>Drag the colored handles<br />to move cluster centers.</p>
+              </div>
+              <button
+                class="text-button gaussian-reset hidden"
+                id="resetCentersButton"
+                type="button"
+              >
+                <span>↺</span> Reset center positions
+              </button>
+            </div>
+
+            <div class="paint-controls hidden" id="paintControls">
+              <div class="paint-guide">
+                <span class="cursor-symbol">+</span>
+                <p>
+                  Paint points onto the board.<br /><strong
+                    >Each stroke is a cluster.</strong
+                  >
+                </p>
+              </div>
+              <label class="field">
+                <span
+                  ><span>Brush size</span
+                  ><output id="brushValue">14</output></span
+                >
+                <input
+                  id="brushInput"
+                  type="range"
+                  min="4"
+                  max="34"
+                  step="1"
+                  value="14"
+                />
+              </label>
+              <label class="field">
+                <span
+                  ><span>Noise width</span
+                  ><output id="noiseWidthValue">0 px</output></span
+                >
+                <input
+                  id="noiseWidthInput"
+                  type="range"
+                  min="0"
+                  max="60"
+                  step="1"
+                  value="0"
+                />
+              </label>
+              <button class="text-button" id="undoButton" type="button">
+                <span>↶</span> Undo last stroke
+              </button>
+            </div>
+
+            <div class="panel-actions">
+              <button class="primary-button" id="generateButton" type="button">
+                <span>✦</span> Generate dataset
+              </button>
+              <button class="secondary-button" id="clearButton" type="button">
+                Clear board
+              </button>
+            </div>
+
+            <div class="panel-footer">
+              <span>Output: <strong>points.csv</strong></span>
+              <span>2 dimensions</span>
+            </div>
+          </aside>
+
+          <div class="canvas-panel">
+            <div class="canvas-header">
+              <div>
+                <p class="section-label">02 / preview</p>
+                <h2 id="canvasTitle">Spiral field</h2>
+              </div>
+              <div class="canvas-actions">
+                <button
+                  class="icon-button"
+                  id="downloadJson"
+                  type="button"
+                  title="Download JSON"
+                  aria-label="Download JSON"
+                >
+                  { }</button
+                ><button class="download-button" id="downloadCsv" type="button">
+                  <span>↓</span> Export CSV
+                </button>
+              </div>
+            </div>
+            <div class="board-wrap">
+              <canvas
+                id="dataCanvas"
+                aria-label="Dataset preview canvas"
+              ></canvas>
+              <div class="axis axis-x">x1 <span>→</span></div>
+              <div class="axis axis-y">x2 <span>↑</span></div>
+              <div class="board-hint" id="boardHint">
+                Generate a dataset to begin
+              </div>
+            </div>
+            <div class="canvas-footer">
+              <div class="legend" id="legend"></div>
+              <div class="dataset-stats">
+                <span><strong id="pointCount">420</strong> points</span
+                ><span class="divider"></span
+                ><span><strong id="clusterCount">2</strong> labels</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tip-row">
+          <span class="tip-number">TIP</span>
+          <p>
+            Use <kbd>Paint</kbd> to draw imperfect shapes, then export them for
+            your next clustering experiment.
+          </p>
+          <div class="tip-line"></div>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
