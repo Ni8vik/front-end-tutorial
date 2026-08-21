@@ -58,6 +58,22 @@
               </button>
               <button
                 class="mode-button"
+                data-mode="rings"
+                role="tab"
+                aria-selected="false"
+              >
+                <span class="mode-icon rings-icon"></span>Rings
+              </button>
+              <button
+                class="mode-button"
+                data-mode="moons"
+                role="tab"
+                aria-selected="false"
+              >
+                <span class="mode-icon moons-icon"></span>Two moons
+              </button>
+              <button
+                class="mode-button"
                 data-mode="paint"
                 role="tab"
                 aria-selected="false"
@@ -79,6 +95,31 @@
                   max="1000"
                   step="10"
                   value="420"
+                />
+              </label>
+              <label class="field">
+                <span><span>Seed</span><output id="seedValue">42</output></span>
+                <input
+                  id="seedInput"
+                  type="number"
+                  min="0"
+                  max="999999"
+                  step="1"
+                  value="42"
+                />
+              </label>
+              <label class="field rings-only hidden">
+                <span
+                  ><span>Ring spacing</span
+                  ><output id="ringSpacingValue">0.12</output></span
+                >
+                <input
+                  id="ringSpacingInput"
+                  type="range"
+                  min="0.05"
+                  max="0.22"
+                  step="0.01"
+                  value="0.12"
                 />
               </label>
               <label class="field">

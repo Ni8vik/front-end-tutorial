@@ -15,16 +15,32 @@ let activeStroke = null;
 let activePathPoint = null;
 let gaussianCenters = [];
 let activeCenterIndex = null;
+let random = Math.random;
+let drawFrame = null;
 
 const $ = (id) => document.getElementById(id);
 const randomNormal = () => {
   let u = 0;
   let v = 0;
-  while (!u) u = Math.random();
-  while (!v) v = Math.random();
+  while (!u) u = random();
+  while (!v) v = random();
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 };
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+function scheduleDraw() {
+  if (drawFrame !== null) return;
+  drawFrame = requestAnimationFrame(() => {
+    drawFrame = null;
+    draw();
+  });
+}
+function seededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+}
 
 function resizeCanvas() {
   const rect = canvas.getBoundingClientRect();
@@ -73,7 +89,36 @@ function makeBlobs(count, clusterCount, noise) {
   });
 }
 
+function makeRings(count, ringCount, spacing, noise) {
+  return Array.from({ length: count }, (_, index) => {
+    const label = index % ringCount;
+    const angle = random() * Math.PI * 2;
+    const radius = 0.08 + label * spacing;
+    const jitter = randomNormal() * noise * 0.2;
+    return {
+      x: 0.5 + Math.cos(angle) * (radius + jitter),
+      y: 0.5 + Math.sin(angle) * (radius + jitter),
+      label,
+    };
+  });
+}
+function makeMoons(count, noise) {
+  return Array.from({ length: count }, (_, index) => {
+    const label = index % 2;
+    const angle = random() * Math.PI;
+    const offset = label === 0 ? 0 : 0.5;
+    const x = Math.cos(angle) * 0.28 + offset;
+    const y = Math.sin(angle) * 0.28 + (label === 0 ? 0.12 : -0.12);
+    return {
+      x: 0.25 + x + randomNormal() * noise * 0.45,
+      y: 0.5 + y + randomNormal() * noise * 0.45,
+      label,
+    };
+  });
+}
+
 function generate() {
+  random = seededRandom(Number($("seedInput").value) || 0);
   const count = Number($("pointsInput").value);
   const clusterCount = Number($("clustersInput").value);
   data =
@@ -84,7 +129,16 @@ function generate() {
           Number($("spreadInput").value),
           clusterCount,
         )
-      : makeBlobs(count, clusterCount, Number($("spreadInput").value));
+      : mode === "blobs"
+        ? makeBlobs(count, clusterCount, Number($("spreadInput").value))
+        : mode === "rings"
+          ? makeRings(
+              count,
+              clusterCount,
+              Number($("ringSpacingInput").value),
+              Number($("spreadInput").value),
+            )
+          : makeMoons(count, Number($("spreadInput").value));
   strokes = [];
   $("boardHint").classList.add("hidden");
   draw();
@@ -106,7 +160,7 @@ function centerIndexFromEvent(event) {
       Math.hypot(
         (center.x - position.x) * rect.width,
         (center.y - position.y) * rect.height,
-      ) < 18,
+      ) < 30,
   );
 }
 function moveGaussianCenter(event) {
@@ -223,12 +277,19 @@ function setMode(nextMode) {
   $("paintControls").classList.toggle("hidden", mode !== "paint");
   $("gaussianHelp").classList.toggle("hidden", mode !== "blobs");
   $("resetCentersButton").classList.toggle("hidden", mode !== "blobs");
+  document.querySelectorAll(".rings-only").forEach((control) => {
+    control.classList.toggle("hidden", mode !== "rings");
+  });
   $("canvasTitle").textContent =
     mode === "paint"
       ? "Freeform field"
       : mode === "blobs"
         ? "Gaussian field"
-        : "Spiral field";
+        : mode === "rings"
+          ? "Concentric field"
+          : mode === "moons"
+            ? "Two moons field"
+            : "Spiral field";
   if (mode === "paint") {
     data = [];
     strokes = [];
@@ -300,13 +361,20 @@ $("clustersInput").addEventListener(
   "input",
   (event) => ($("clustersValue").textContent = event.target.value),
 );
+$("ringSpacingInput").addEventListener(
+  "input",
+  (event) => ($("ringSpacingValue").textContent = event.target.value),
+);
+$("seedInput").addEventListener("input", (event) => {
+  $("seedValue").textContent = event.target.value;
+});
 $("resetCentersButton").addEventListener("click", () => {
   gaussianCenters = defaultCenters(Number($("clustersInput").value));
   generate();
 });
 $("brushInput").addEventListener("input", (event) => {
   $("brushValue").textContent = event.target.value;
-  draw();
+  scheduleDraw();
 });
 $("noiseWidthInput").addEventListener("input", (event) => {
   $("noiseWidthValue").textContent = `${event.target.value} px`;
@@ -314,10 +382,11 @@ $("noiseWidthInput").addEventListener("input", (event) => {
 canvas.addEventListener("pointerdown", (event) => {
   if (mode === "blobs") {
     activeCenterIndex = centerIndexFromEvent(event);
-    if (activeCenterIndex !== -1) {
+    if (activeCenterIndex >= 0) {
       try {
-        canvas.setPointerCapture?.(event.pointerId);
+        canvas.setPointerCapture(event.pointerId);
       } catch {}
+      canvas.classList.add("dragging-center");
     }
     return;
   }
@@ -331,10 +400,17 @@ canvas.addEventListener("pointermove", (event) => {
   movePaint(event);
 });
 canvas.addEventListener("pointerup", (event) => {
+  if (activeCenterIndex !== null) {
+    try {
+      canvas.releasePointerCapture(event.pointerId);
+    } catch {}
+  }
+  canvas.classList.remove("dragging-center");
   activeCenterIndex = null;
   endPaint(event);
 });
 canvas.addEventListener("pointercancel", (event) => {
+  canvas.classList.remove("dragging-center");
   activeCenterIndex = null;
   endPaint(event);
 });
