@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      var showalert = function () {
+        alert("clicked");
+        console.log("clicked and this is the log");
+      };
+
+      var onmouseoverr = function () {
+        console.log("your mouse is on the button");
+      };
+
+      var onmouseoverfordiv = function () {
+        console.log("your mouse is on the div");
+      };
+
+      var onmouseoutt = function () {
+        console.log("your mouse moved out of the button");
+      };
+
+      var onchangeinput = function (event) {
+        console.log("changef to : ", event.target.value);
+      };
+
+      var username;
+      var password;
+      var onchangeinputusername = function (event) {
+        username = event.target.value;
+      };
+
+      var onchangeinputpassword = function (event) {
+        password = event.target.value;
+      };
+
+      var onsubmitt = function (event) {
+        event.preventDefault();
+        console.log(
+          "submited: ",
+          "(username:",
+          username,
+          ", password:",
+          password,
+          ")",
+        );
+
+        var form = new FormData(event.target);
+        console.log("with formdata: ", form.get("username"));
+        console.log("with formdata: ", form.get("password"));
+      };
+    </script>
+  </head>
+  <body>
+    <h1>java script</h1>
+    <p>this is for showing us how to learn js</p>
+    <br /><br />
+
+    <form onsubmit="onsubmitt(event)">
+      <input
+        type="text"
+        placeholder="username"
+        onchange="onchangeinputusername(event)"
+        name="username"
+      />
+      <br />
+      <input
+        type="password"
+        placeholder="password"
+        name="password"
+        onchange="onchangeinputpassword(event)"
+      />
+      <br /><br />
+      <button>click here</button>
+    </form>
+  </body>
+</html>

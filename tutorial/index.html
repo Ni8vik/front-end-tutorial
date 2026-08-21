@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/normalize.css" />
+  </head>
+  <body>
+    <!--head of thing (can be in sematic tags )-->
+    <header>
+      <!--heading-->
+      <h1>h1</h1>
+      <!--sub heading-->
+      <h2>h2</h2>
+      <!--sub sub heading-->
+      <h3>h3</h3>
+      <!--sub sub sub heading-->
+      <h4>h4</h4>
+      <!--sub ... sub heading-->
+      <h5>h5</h5>
+      <!--sub ... sub heading-->
+      <h6>h6</h6>
+
+      <!--paragraph-->
+      <p>
+        first <i>connections</i>
+        <!--italic-->
+        with html (" _") i know later that you see this you would say what is
+        this
+        <strong>shit</strong>
+        <!--strong text-->
+        but know that this is the <b>best</b>
+        <!--bold-->
+        that i can do
+      </p>
+
+      <!--links-->
+      <a href="https://www.google.com" target="_blank"
+        >link to google in new tab</a
+      >
+
+      <br />
+      <hr />
+
+      <!--images stored localy-->
+      <img
+        src="./images/shrek.jpg"
+        alt="image info that if the image didn't load will show up!"
+      />
+
+      <br />
+      <hr />
+
+      <!--images stored in the web-->
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw1Ie3WY_oO4ljGHcLQLVROUZAwt1_fSYH3A&s"
+        alt="image opend from the web"
+      />
+      <br /><br />
+      <hr />
+      <hr />
+      <!--underline-->
+      Lorem ipsum <u>dolor</u>
+      <!--line break something like print(\n)-->
+      , sit amet consectetur adipisicing elit. Voluptates, <br />
+      <!--emphasize-->
+      repudiandae nesciunt voluptatum animi eaque aperiam <em>accusantium</em>
+      blanditiis recusandae nam impedit, totam odit magnam rerum rem, voluptate
+      vero ducimus dolorem et?
+
+      <hr />
+      <!--horizontal line-->
+    </header>
+
+    <!--main body of a thing (can be placed inside sematic tags)-->
+    <main>
+      <p>ordered list</p>
+      <!--ordered list-->
+      <ol>
+        <!--list item-->
+        <li>first item</li>
+        <li>second item</li>
+        <li>third item</li>
+      </ol>
+
+      <p>unordered list</p>
+      <!--unordered list-->
+      <ul>
+        <!--list item-->
+        <li>first item</li>
+        <li>second item</li>
+        <li>third item</li>
+      </ul>
+
+      <p>description list</p>
+      <!--description list-->
+      <dl>
+        <!--description title-->
+        <dt>first title</dt>
+
+        <!--description description-->
+        <dd>description about the first title</dd>
+        <dd>info</dd>
+
+        <dt>second title</dt>
+        <dd>description about the second title</dd>
+        <dd>info</dd>
+
+        <dt>third title</dt>
+        <dd>description about the third title</dd>
+        <dd>info</dd>
+      </dl>
+
+      <!--table-->
+      <table>
+        <!--table head the (first row)-->
+        <thead>
+          <!--table row (for each one create a new row)-->
+          <tr>
+            <!--table head (datas for the first row)-->
+            <th>name</th>
+            <th>taste</th>
+            <th>belief</th>
+            <th>country</th>
+            <th>age</th>
+          </tr>
+        </thead>
+
+        <!--table body-->
+        <tbody>
+          <tr>
+            <!--table data-->
+            <td>ali</td>
+            <td>asian</td>
+            <td>muslim</td>
+            <td>pakistan</td>
+            <td>65</td>
+          </tr>
+          <tr>
+            <td>sara</td>
+            <td>les</td>
+            <td>catolic</td>
+            <td>iran</td>
+            <td>11</td>
+          </tr>
+          <tr>
+            <td>pete</td>
+            <td>anyhole</td>
+            <td>atheist</td>
+            <td>kongo</td>
+            <td>34</td>
+          </tr>
+        </tbody>
+      </table>
+      <br /><br />
+
+      <!--forms-->
+      <form>
+        <label for="first_name">your name: </label>
+        <!--inputs can be anything like email, phone, number, age, name, etc. you can set the type in type attribute.
+         each id and name is unique and used in styling and js. placeholders are like the shadow examples that show up in the box-->
+        <input
+          type="text"
+          name="first_name"
+          id=" first_name"
+          placeholder="enter your name"
+          required
+        />
+        <br />
+        <label for="last_name">your last name: </label>
+        <!--inputs can be anything like email, phone, number, age, name, etc. you can set the type in type attribute.
+         each id and name is unique and used in styling and js. placeholders are like the shadow examples that show up in the box-->
+        <input
+          type="text"
+          name="last_name"
+          id=" last_name"
+          placeholder="enter your last name"
+          required
+        />
+
+        <br />
+        <!--label tag is used for the olds who read via screenreader (label and the input must have the same for and id)-->
+        <label for="email">enter your email: </label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          placeholder="example@gmail.com"
+          required
+        />
+        <br />
+
+        <label for="tele">enter your phone number: </label>
+        <input type="tel" name="tele" id="tele" />
+
+        <br />
+        <label for="age">your age : </label>
+        <input type="number" min="10" max="99" name="age" id="age" />
+
+        <br />
+        <label for="dateofb">date of birth : </label>
+        <input type="date" name="dateofb" id="dateofb" />
+
+        <br />
+        <label for="gender">what is your gender : </label>
+        <select name="gender" id="gender">
+          <option value="male">male</option>
+          <option value="female">female</option>
+          <option value="didn't_say">dont want to say</option>
+        </select>
+        <br /><br />
+        chose between these options:
+        <br />
+
+        <!--fieldset create a section for the things in it-->
+        <fieldset>
+          <!--legend shows the name of the fieldsets-->
+          <legend>identity</legend>
+          <label for="nima">nima :</label>
+          <input type="radio" name="nima-sorena" id="nima" />
+
+          <label for="sorena">sorena :</label>
+          <input type="radio" name="nima-sorena" id="sorena" />
+        </fieldset>
+        <br />
+
+        what are your suggestions about the page :
+        <br />
+
+        <textarea
+          name="suggestions"
+          id="suggestions"
+          placeholder="your suggestions about the page"
+          cols="30"
+          rows="15"
+        ></textarea>
+
+        <br />
+        what is your favorate color:
+        <input type="color" name="fac" id="fac" />
+
+        <br />
+        <label for="love-shrek">do you love shrek?</label>
+        <input type="checkbox" name="love-shrek" id="love-shrek" />
+
+        <br />
+        how much :
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="4"
+          name="love-meter"
+          id="love-meter"
+        />
+
+        <br /><br />
+        show proof of this much love :
+        <input type="file" name="proof" id="proof" />
+        <br /><br />
+        enter your password :
+        <input type="password" name="pass" id="pass" required />
+
+        <br /><br />
+        choose the mj of the year:
+
+        <!--in select tag you can choose between selected options-->
+        <select name="" id="">
+          <option value="seyedi">seyedi</option>
+          <option value="satari">veisi</option>
+          <option value="ahmadi">ahmadi</option>
+          <option value="bageri">bageri</option>
+        </select>
+
+        <br /><br />
+        choose the best khm of the year:
+        <input type="text" name="" list="list" id="kmh" />
+        <!--in datalist you can choose between selcted options also you can add your own responce for the question-->
+        <datalist id="list">
+          <option value="seyed-azam">seyed-azam</option>
+          <option value="mosavi">mosavi</option>
+          <option value="shaigani">shaigani</option>
+        </datalist>
+
+        <br /><br />
+        <input type="submit" value="send" />
+        <input type="reset" value="delete the info's" />
+      </form>
+      <br />
+    </main>
+
+    <!--footer (can be placed inside other tags)-->
+    <footer>
+      <div class="overflow">
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Autem sunt
+        neque officia quos eaque praesentium, illum pariatur est minus
+        accusantium, modi nemo magni vel optio dolores. Esse repudiandae ipsa
+        error. Earum eius vero officia odit nemo! Porro provident maxime quae
+        quam facere sint officia officiis animi ab recusandae earum qui ipsa
+        laudantium, tenetur excepturi. Sed pariatur accusamus error sint
+        temporibus. Aperiam porro necessitatibus voluptatum omnis, aliquid totam
+        ea sequi, labore distinctio suscipit quis et quae laborum quisquam illo
+        eveniet libero tempore fugiat quasi odit corrupti? Excepturi nesciunt
+        iusto in libero. Voluptas aliquam repellendus hic quidem. Autem corporis
+        perspiciatis alias, accusantium molestias, numquam placeat repudiandae
+        unde possimus maiores harum, assumenda quae nulla totam sed voluptas
+        sapiente ducimus exercitationem sint ratione tempore. Harum veniam nihil
+        iste voluptatum accusantium exercitationem nesciunt, quam amet! Ullam
+        quaerat maiores fugit, voluptate quisquam possimus soluta repellat
+        natus. Porro expedita quisquam dolore culpa ipsam quam suscipit
+        explicabo delectus.
+      </div>
+      <br />
+      <!--divide a section (the diff of div and span is that 
+      div strech across the whole line whie span only strech to the lengh of the thing in it)-->
+      <div class="big-text farsi">hello</div>
+      <span style="background-color: rgb(71, 179, 215)"
+        >Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi nulla
+        laudantium maxime ut adipisci asperiores eligendi officia possimus
+        delectus eos ad ab sint veniam, dolor, tempore expedita perspiciatis
+        debitis. Qui.</span
+      >
+      <br />
+      <div id="second-text">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque debitis
+        labore aspernatur pariatur autem quasi asperiores quisquam
+        necessitatibus dolorum animi nulla, repudiandae sit. A impedit, illum
+        dignissimos fugit ullam amet.
+      </div>
+
+      <br />
+      <span class="big-text"> سلام من علیم :/ </span>
+
+      <h1 class="shadow">lol fuck you radmehr</h1>
+
+      <span><h1 class="box-shadow">forget it</h1></span>
+
+      <p id="khoshgel1">
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Numquam sit
+        fugit impedit officia reprehenderit vitae saepe quas tenetur dolorem
+        architecto dicta dolores nesciunt distinctio, optio illo ad beatae animi
+        modi.
+      </p>
+
+      <a href="https://www.tapsi.ir" target="_blank" class="linkziba">tapsi</a>
+
+      <img src="./images/eggplant.jpg" alt="" />
+      <img src="./images/eggplant-svgrepo-com.svg" alt="" />
+
+      <br /><br />
+      <span>&#9200;</span>
+      <span>&hksearow;</span>
+
+      <br />
+      <p class="border-101">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Et saepe
+        tenetur nemo reprehenderit id earum voluptatem explicabo corporis,
+        recusandae ab sit harum ex, rerum dolorum at dolor molestiae expedita
+        minima.
+      </p>
+
+      <br />
+      <div class="container">
+        <div class="box-">
+          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laboriosam
+          similique corrupti sint consequatur ullam tempora corporis nobis
+          quisquam, impedit esse, sed quas aspernatur atque molestiae! Labore a
+          repellat consequatur repudiandae.
+        </div>
+      </div>
+      <br />
+      <ul>
+        <li>Lorem ipsum dolor sit amet.</li>
+        <li>Lorem ipsum dolor sit amet.</li>
+        <li>Lorem ipsum dolor sit amet.</li>
+        <li>Lorem ipsum dolor sit amet.</li>
+        <li>Lorem ipsum dolor sit amet.</li>
+      </ul>
+
+      <ol>
+        <li>Lorem ipsum dolor sit amet.</li>
+        <li>Lorem ipsum dolor sit amet.</li>
+        <li>Lorem ipsum dolor sit amet.</li>
+        <li>Lorem ipsum dolor sit amet.</li>
+        <li>Lorem ipsum dolor sit amet.</li>
+      </ol>
+
+      <br /><br /><br />
+      <div class="animated-box">meow</div>
+      <br />
+      <div class="fixed-box">this is a fixed box.</div>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <div class="static-box">this is a static box</div>
+      <br />
+      <div class="static-box">this is a second static box</div>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <div class="container-1">
+        <div class="box-reletive-hamsaye">this is a normal box</div>
+        <div class="reletive-box">
+          class="reletive-box"this is reletive box>
+        </div>
+        <div class="box-reletive-hamsaye">this is a normal box</div>
+      </div>
+
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <div class="absolute-container">
+        <div class="absolute-box">this is a absulote box</div>
+      </div>
+
+      <div class="z-container">
+        <div class="back">first-box</div>
+        <div class="front">second-box</div>
+        <div class="middle">third-box</div>
+      </div>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <div class="sticky-box">this is a sticky box</div>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quaerat
+        laboriosam, saepe eveniet maxime quibusdam eos cumque incidunt, tenetur
+        vero eaque inventore labore, accusamus voluptatem aspernatur at sunt
+        aliquid corporis!
+      </p>
+      <br /><br />
+      <div class="flex-container">
+        <div class="flex-item item-1">1</div>
+        <div class="flex-item item-2">2</div>
+        <div class="flex-item item-3">3</div>
+      </div>
+      <br /><br />
+      <div class="container-grid">
+        <div class="grid-item navbar">1</div>
+        <div class="grid-item main">2</div>
+        <div class="grid-item sidebar">3</div>
+        <div class="grid-item footer">4</div>
+      </div>
+      <br />
+      <p class="mqp">
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ducimus natus
+        veritatis odit dolorum maiores? Repudiandae explicabo doloremque amet
+        saepe itaque molestias, cupiditate quos, est dignissimos harum, iste
+        molestiae tenetur debitis.
+      </p>
+      <br />
+      <div class="funcon">
+        <div class="fundiv"></div>
+      </div>
+      <br /><br />
+      <a href="#top">to the top</a>
+    </footer>
+  </body>
+</html>

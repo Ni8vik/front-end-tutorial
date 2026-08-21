@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARIZ — Socks With Personality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== CUSTOM CURSOR ===== -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- ===== NOISE OVERLAY ===== -->
+<div class="noise"></div>
+
+<!-- ===== PRELOADER ===== -->
+<div class="preloader" id="preloader">
+  <div class="preloader-sock">
+    <svg viewBox="0 0 100 100" class="sock-spin"><path d="M30 10 L70 10 L70 45 C70 45 90 55 90 75 C90 90 70 95 50 95 C30 95 10 90 10 75 C10 55 30 45 30 45 Z" fill="#FF6B6B"/></svg>
+  </div>
+  <div class="preloader-text">PARIZ</div>
+</div>
+
+<!-- ===== ANNOUNCEMENT BAR ===== -->
+<div class="announce">
+  <div class="announce-track">
+    <span>★ FREE SHIPPING OVER €30</span>
+    <span>★ NEW DROP — "WEIRD SCIENCE" COLLECTION</span>
+    <span>★ 30 DAY RETURNS, NO QUESTIONS</span>
+    <span>★ SUSTAINABLE COTTON, ALWAYS</span>
+    <span>★ FREE SHIPPING OVER €30</span>
+    <span>★ NEW DROP — "WEIRD SCIENCE" COLLECTION</span>
+    <span>★ 30 DAY RETURNS, NO QUESTIONS</span>
+    <span>★ SUSTAINABLE COTTON, ALWAYS</span>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-text">PARIZ</span>
+      <span class="logo-dot"></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#about">About</a>
+      <a href="#stack">The Stack</a>
+      <a href="#footer">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="ti ti-search"></i></button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart">
+        <i class="ti ti-shopping-bag"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#shop">Shop</a>
+  <a href="#collections">Collections</a>
+  <a href="#about">About</a>
+  <a href="#stack">The Stack</a>
+  <a href="#footer">Contact</a>
+</div>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <i class="ti ti-search"></i>
+    <input type="text" placeholder="Search socks, colors, vibes..." id="searchInput">
+    <button id="closeSearch" aria-label="Close search"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="search-tags">
+    <span>Crew</span><span>Argyle</span><span>Striped</span><span>No-show</span><span>Wool</span>
+  </div>
+</div>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Bag</h3>
+    <button id="closeCart" aria-label="Close cart"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <i class="ti ti-shopping-bag-x"></i>
+      <p>Your bag is feeling lonely.</p>
+      <span>Add some loud socks to fix that.</span>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Subtotal</span>
+      <span id="cartTotal">€0.00</span>
+    </div>
+    <button class="btn-primary cart-checkout">Checkout <i class="ti ti-arrow-right"></i></button>
+  </div>
+</aside>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">
+  <i class="ti ti-check"></i>
+  <span id="toastText">Added to bag</span>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-blob blob-3"></div>
+
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-tag" data-aos>
+        <span class="pulse-dot"></span>
+        New collection just dropped
+      </div>
+      <h1 class="hero-title" data-aos>
+        <span class="word">Socks</span>
+        <span class="word italic">with</span>
+        <span class="word outline">serious</span>
+        <span class="word highlight">personality</span>
+      </h1>
+      <p class="hero-sub" data-aos>
+        Bold patterns. Ridiculous comfort. A drawer full of pairs you'll actually
+        fight your roommate over. Built for feet that refuse to be boring.
+      </p>
+      <div class="hero-buttons" data-aos>
+        <a href="#shop" class="btn-primary btn-lg">
+          Shop the drop <i class="ti ti-arrow-right"></i>
+        </a>
+        <a href="#about" class="btn-ghost btn-lg">
+          <i class="ti ti-player-play-filled"></i> Our story
+        </a>
+      </div>
+      <div class="hero-stats" data-aos>
+        <div class="stat"><strong>40K+</strong><span>happy feet</span></div>
+        <div class="stat"><strong>120+</strong><span>unique designs</span></div>
+        <div class="stat"><strong>4.9</strong><span>avg rating</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-card card-1">
+        <i class="ti ti-recycle"></i>
+        <div><strong>100%</strong><span>recycled cotton</span></div>
+      </div>
+      <div class="float-card card-2">
+        <i class="ti ti-star-filled"></i>
+        <div><strong>4.9/5</strong><span>2,300+ reviews</span></div>
+      </div>
+
+      <div class="sock-stage">
+        <svg class="sock-hero sock-a" viewBox="0 0 200 260" aria-hidden="true">
+          <path d="M55 10 H145 V100 C145 100 185 130 185 180 C185 220 145 250 100 250 C55 250 15 220 15 180 C15 130 55 100 55 100 Z" fill="#FFD166"/>
+          <rect x="55" y="10" width="90" height="35" rx="8" fill="#1A535C"/>
+          <rect x="55" y="45" width="90" height="14" fill="#4ECDC4"/>
+          <path d="M55 100 C55 100 15 130 15 180 C15 220 55 250 100 250" fill="none" stroke="#1A535C" stroke-width="4" stroke-dasharray="6 6"/>
+        </svg>
+        <svg class="sock-hero sock-b" viewBox="0 0 200 260" aria-hidden="true">
+          <path d="M55 10 H145 V100 C145 100 185 130 185 180 C185 220 145 250 100 250 C55 250 15 220 15 180 C15 130 55 100 55 100 Z" fill="#FF6B6B"/>
+          <rect x="55" y="10" width="90" height="35" rx="8" fill="#FFD166"/>
+          <circle cx="100" cy="170" r="14" fill="#fff" opacity="0.9"/>
+          <circle cx="135" cy="200" r="9" fill="#fff" opacity="0.7"/>
+          <circle cx="70" cy="200" r="6" fill="#fff" opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <a href="#shop" class="scroll-cue" aria-label="Scroll down">
+    <span>Scroll</span>
+    <i class="ti ti-arrow-down"></i>
+  </a>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>WEIRD SOCKS</span><span class="dot">•</span>
+    <span>WARM TOES</span><span class="dot">•</span>
+    <span>LOUD PATTERNS</span><span class="dot">•</span>
+    <span>SOFT COTTON</span><span class="dot">•</span>
+    <span>NO BORING</span><span class="dot">•</span>
+    <span>WEIRD SOCKS</span><span class="dot">•</span>
+    <span>WARM TOES</span><span class="dot">•</span>
+    <span>LOUD PATTERNS</span><span class="dot">•</span>
+    <span>SOFT COTTON</span><span class="dot">•</span>
+    <span>NO BORING</span><span class="dot">•</span>
+  </div>
+</div>
+
+<!-- ===== SHOP / PRODUCTS ===== -->
+<section class="shop" id="shop">
+  <div class="section-head">
+    <div>
+      <span class="section-label">001 — The Lineup</span>
+      <h2 class="section-title">Pick your <span class="highlight">vibe</span></h2>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="crew">Crew</button>
+      <button class="filter-btn" data-filter="ankle">Ankle</button>
+      <button class="filter-btn" data-filter="knee">Knee-high</button>
+    </div>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- ===== COLLECTIONS / BANNER ===== -->
+<section class="collections" id="collections">
+  <div class="collection-grid">
+    <div class="collection-card big">
+      <div class="collection-img" style="background:#FFD166;">
+        <svg viewBox="0 0 200 200" class="collection-shape" aria-hidden="true">
+          <circle cx="60" cy="60" r="40" fill="#FF6B6B"/>
+          <rect x="100" y="20" width="70" height="70" rx="14" fill="#4ECDC4"/>
+          <path d="M30 140 L100 110 L170 140 L170 180 L30 180 Z" fill="#1A535C"/>
+        </svg>
+      </div>
+      <div class="collection-body">
+        <span class="section-label light">Limited run</span>
+        <h3>The Weird Science Pack</h3>
+        <p>Six pairs, zero rules. Test tubes, neon splatters, and patterns
+          your chemistry teacher would confiscate.</p>
+        <a href="#shop" class="btn-primary">Explore pack <i class="ti ti-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="collection-img" style="background:#7F77DD;">
+        <i class="ti ti-snowflake collection-icon"></i>
+      </div>
+      <div class="collection-body">
+        <span class="section-label light">Cozy season</span>
+        <h3>Merino Wool Edit</h3>
+        <p>Thick, warm, and shockingly soft. Built for cold floors and
+          cinema nights.</p>
+        <a href="#shop" class="btn-ghost light">View pairs <i class="ti ti-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="collection-img" style="background:#4ECDC4;">
+        <i class="ti ti-rainbow collection-icon"></i>
+      </div>
+      <div class="collection-body">
+        <span class="section-label light">Best sellers</span>
+        <h3>Color Theory Pack</h3>
+        <p>Every shade you didn't know your wardrobe needed. Mix, match,
+          repeat.</p>
+        <a href="#shop" class="btn-ghost light">View pairs <i class="ti ti-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT / PHILOSOPHY ===== -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-circle">
+        <div class="about-circle-inner">
+          <i class="ti ti-sock"></i>
+        </div>
+      </div>
+      <div class="about-tag tag-1"><i class="ti ti-leaf"></i> Organic cotton</div>
+      <div class="about-tag tag-2"><i class="ti ti-color-swatch"></i> 120+ colorways</div>
+      <div class="about-tag tag-3"><i class="ti ti-mood-smile"></i> Made for joy</div>
+    </div>
+
+    <div class="about-content">
+      <span class="section-label">002 — Why Pariz</span>
+      <h2 class="section-title">We think feet deserve <span class="highlight">better</span></h2>
+      <p class="about-text">
+        Pariz started in a cramped Hamburg apartment with one knitting machine
+        and a deeply held belief: plain socks are a missed opportunity. Every
+        pair we make is designed to start a conversation, survive 200 washes,
+        and make Mondays slightly more bearable.
+      </p>
+
+      <div class="about-features">
+        <div class="feature">
+          <div class="feature-icon ic-1"><i class="ti ti-feather"></i></div>
+          <div>
+            <h4>Featherweight comfort</h4>
+            <p>Breathable knit that disappears on your foot — in the best way.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon ic-2"><i class="ti ti-shield-check"></i></div>
+          <div>
+            <h4>Built to last</h4>
+            <p>Reinforced heel and toe. 200-wash guarantee, or it's free.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon ic-3"><i class="ti ti-world"></i></div>
+          <div>
+            <h4>Carbon-neutral shipping</h4>
+            <p>Every order offset, every box recyclable, no exceptions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE STACK (interactive sock builder) ===== -->
+<section class="stack" id="stack">
+  <div class="section-head center">
+    <span class="section-label">003 — Build Your Stack</span>
+    <h2 class="section-title">Design your <span class="highlight">dream pair</span></h2>
+    <p class="section-sub">Pick a base, a pattern, and a pop of color. Watch it come together live.</p>
+  </div>
+
+  <div class="builder">
+    <div class="builder-preview">
+      <div class="preview-frame">
+        <svg id="builderSvg" viewBox="0 0 200 260" class="sock-builder">
+          <path id="sockBase" d="M55 10 H145 V100 C145 100 185 130 185 180 C185 220 145 250 100 250 C55 250 15 220 15 180 C15 130 55 100 55 100 Z" fill="#4ECDC4"/>
+          <g id="patternLayer"></g>
+          <rect id="sockCuff" x="55" y="10" width="90" height="35" rx="8" fill="#1A535C"/>
+        </svg>
+      </div>
+      <div class="builder-price">
+        <span>Estimated price</span>
+        <strong id="builderPrice">€14.00</strong>
+      </div>
+    </div>
+
+    <div class="builder-controls">
+      <div class="control-group">
+        <h4><i class="ti ti-droplet"></i> Base color</h4>
+        <div class="swatches" id="colorSwatches">
+          <button class="swatch" style="background:#4ECDC4;" data-color="#4ECDC4" data-name="Mint"></button>
+          <button class="swatch" style="background:#FF6B6B;" data-color="#FF6B6B" data-name="Coral"></button>
+          <button class="swatch" style="background:#FFD166;" data-color="#FFD166" data-name="Sunshine"></button>
+          <button class="swatch" style="background:#7F77DD;" data-color="#7F77DD" data-name="Lavender"></button>
+          <button class="swatch" style="background:#1A535C;" data-color="#1A535C" data-name="Deep teal"></button>
+          <button class="swatch" style="background:#F09595;" data-color="#F09595" data-name="Blush"></button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h4><i class="ti ti-pattern"></i> Pattern</h4>
+        <div class="pill-group" id="patternPills">
+          <button class="pill active" data-pattern="none">None</button>
+          <button class="pill" data-pattern="dots">Dots</button>
+          <button class="pill" data-pattern="stripes">Stripes</button>
+          <button class="pill" data-pattern="argyle">Argyle</button>
+          <button class="pill" data-pattern="zigzag">Zigzag</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h4><i class="ti ti-ruler-2"></i> Length</h4>
+        <div class="pill-group" id="lengthPills">
+          <button class="pill" data-length="ankle">Ankle</button>
+          <button class="pill active" data-length="crew">Crew</button>
+          <button class="pill" data-length="knee">Knee-high</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h4><i class="ti ti-stack-2"></i> Material</h4>
+        <div class="pill-group" id="materialPills">
+          <button class="pill active" data-material="cotton" data-price="0">Organic cotton</button>
+          <button class="pill" data-material="wool" data-price="5">Merino wool +€5</button>
+          <button class="pill" data-material="bamboo" data-price="2">Bamboo blend +€2</button>
+        </div>
+      </div>
+
+      <button class="btn-primary btn-lg builder-add" id="addCustom">
+        Add my pair to bag <i class="ti ti-shopping-bag-plus"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <div class="section-head center">
+    <span class="section-label">004 — Loved By Feet Everywhere</span>
+    <h2 class="section-title">Don't take our word for it</h2>
+  </div>
+
+  <div class="testimonial-track">
+    <div class="testimonial-card">
+      <div class="t-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+      <p>"I bought one pair as a joke and now my entire drawer is Pariz. The
+        argyle ones with the lightning bolts are unreasonably good."</p>
+      <div class="t-author">
+        <div class="t-avatar" style="background:#FFD166;">M</div>
+        <div><strong>Mira K.</strong><span>Berlin</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+      <p>"The merino pack survived an entire ski season and still look brand
+        new. Genuinely the comfiest thing I own."</p>
+      <div class="t-author">
+        <div class="t-avatar" style="background:#FF6B6B;">D</div>
+        <div><strong>Daniel R.</strong><span>Hamburg</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+      <p>"Used the builder to make a sock for my dad's birthday. He wore it
+        to work the next day. 10/10 dad approved."</p>
+      <div class="t-author">
+        <div class="t-avatar" style="background:#7F77DD;">S</div>
+        <div><strong>Sofia L.</strong><span>Lisbon</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <div class="newsletter-blob"></div>
+    <div class="newsletter-content">
+      <h2>Get 15% off your first pair</h2>
+      <p>Drop your email. We'll send a code and the occasional unhinged sock
+        announcement.</p>
+      <form id="newsletterForm" class="newsletter-form">
+        <input type="email" placeholder="you@email.com" required id="newsletterEmail">
+        <button type="submit">Subscribe <i class="ti ti-send"></i></button>
+      </form>
+      <span class="newsletter-note" id="newsletterNote"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-text">PARIZ</span>
+      <p>Socks with serious personality, knit in small batches and shipped
+        with a little too much enthusiasm.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+        <a href="#" aria-label="TikTok"><i class="ti ti-brand-tiktok"></i></a>
+        <a href="#" aria-label="X"><i class="ti ti-brand-x"></i></a>
+        <a href="#" aria-label="Pinterest"><i class="ti ti-brand-pinterest"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <a href="#shop">All socks</a>
+      <a href="#collections">Collections</a>
+      <a href="#stack">Custom builder</a>
+      <a href="#shop">Gift cards</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#about">About us</a>
+      <a href="#">Sustainability</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <a href="#">Shipping & returns</a>
+      <a href="#">Size guide</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Pariz Socks. All rights reserved.</span>
+    <span>Made with way too much love in Hamburg.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

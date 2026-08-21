@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pariz - Your Sock Haven</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1 style="color: #8b4513">Pariz</h1>
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section id="home" class="hero">
+      <div class="container">
+        <h2>Welcome to Pariz</h2>
+        <p>Your destination for the freshest and most comfortable socks.</p>
+        <button onclick="scrollToSection('products')">Shop Now</button>
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <div class="container">
+        <h2>Our Products</h2>
+        <div class="product-grid">
+          <div class="product-item">
+            <img src="images/sock1.jpg" alt="Sock 1" />
+            <h3>Sock Type 1</h3>
+            <p>Description of Sock Type 1.</p>
+          </div>
+          <div class="product-item">
+            <img src="images/sock2.jpg" alt="Sock 2" />
+            <h3>Sock Type 2</h3>
+            <p>Description of Sock Type 2.</p>
+          </div>
+          <div class="product-item">
+            <img src="images/sock3.jpg" alt="Sock 3" />
+            <h3>Sock Type 3</h3>
+            <p>Description of Sock Type 3.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h2>About Us</h2>
+        <p>
+          Pariz is a family-owned business dedicated to providing the best
+          quality socks at an affordable price. Our mission is to make
+          comfortable and stylish socks accessible to everyone.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>Contact Us</h2>
+        <form id="contact-form">
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" required />
+
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="message">Message:</label>
+          <textarea id="message" name="message" required></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2023 Pariz. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="./scripts.js"></script>
+  </body>
+</html>

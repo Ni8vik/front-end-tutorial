@@ -1,0 +1,321 @@
+body {
+  font-family: monospace;
+  padding: 2rem;
+  background: #f5f5f5;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: #555;
+}
+
+.demo {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.box {
+  width: 60px;
+  height: 60px;
+  background: #534ab7;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Translate */
+.translate {
+  animation: anim-translate 2.4s ease-in-out infinite;
+}
+.translateX {
+  animation: anim-translateX 2.4s ease-in-out infinite;
+}
+.translateY {
+  animation: anim-translateY 2.4s ease-in-out infinite;
+}
+
+@keyframes anim-translate {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(40px, -20px);
+  }
+}
+@keyframes anim-translateX {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(40px);
+  }
+}
+@keyframes anim-translateY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+}
+
+/* Scale */
+.scale {
+  animation: anim-scale 2.4s ease-in-out infinite;
+  background: #0f6e56;
+}
+.scaleX {
+  animation: anim-scaleX 2.4s ease-in-out infinite;
+  background: #0f6e56;
+}
+.scaleY {
+  animation: anim-scaleY 2.4s ease-in-out infinite;
+  background: #0f6e56;
+}
+.scaleXY {
+  animation: anim-scaleXY 2.4s ease-in-out infinite;
+  background: #0f6e56;
+}
+
+@keyframes anim-scale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.6);
+  }
+}
+@keyframes anim-scaleX {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(1.8);
+  }
+}
+@keyframes anim-scaleY {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.8);
+  }
+}
+@keyframes anim-scaleXY {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.6, 0.6);
+  }
+}
+
+/* Rotate */
+.rotate {
+  animation: anim-rotate 2.4s linear infinite;
+  background: #993c1d;
+}
+.rotate3d {
+  animation: anim-rotate3d 3s ease-in-out infinite;
+  background: #993c1d;
+}
+.rotateX {
+  animation: anim-rotateX 2.4s ease-in-out infinite;
+  background: #993c1d;
+}
+.rotateY {
+  animation: anim-rotateY 2.4s ease-in-out infinite;
+  background: #993c1d;
+}
+.rotateZ {
+  animation: anim-rotateZ 2.4s linear infinite;
+  background: #993c1d;
+}
+
+@keyframes anim-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes anim-rotate3d {
+  0%,
+  100% {
+    transform: rotate3d(1, 1, 0, 0deg);
+  }
+  50% {
+    transform: rotate3d(1, 1, 0, 180deg);
+  }
+}
+@keyframes anim-rotateX {
+  0%,
+  100% {
+    transform: perspective(200px) rotateX(0deg);
+  }
+  50% {
+    transform: perspective(200px) rotateX(60deg);
+  }
+}
+@keyframes anim-rotateY {
+  0%,
+  100% {
+    transform: perspective(200px) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(200px) rotateY(60deg);
+  }
+}
+@keyframes anim-rotateZ {
+  from {
+    transform: rotateZ(0deg);
+  }
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+/* Skew */
+.skewX {
+  animation: anim-skewX 2.4s ease-in-out infinite;
+  background: #185fa5;
+}
+.skewY {
+  animation: anim-skewY 2.4s ease-in-out infinite;
+  background: #185fa5;
+}
+.skew {
+  animation: anim-skew 2.4s ease-in-out infinite;
+  background: #185fa5;
+}
+
+@keyframes anim-skewX {
+  0%,
+  100% {
+    transform: skewX(0deg);
+  }
+  50% {
+    transform: skewX(25deg);
+  }
+}
+@keyframes anim-skewY {
+  0%,
+  100% {
+    transform: skewY(0deg);
+  }
+  50% {
+    transform: skewY(25deg);
+  }
+}
+@keyframes anim-skew {
+  0%,
+  100% {
+    transform: skew(0deg, 0deg);
+  }
+  50% {
+    transform: skew(20deg, 12deg);
+  }
+}
+
+/* Perspective */
+.perspective {
+  animation: anim-perspective 3s ease-in-out infinite;
+  background: #854f0b;
+}
+
+@keyframes anim-perspective {
+  0%,
+  100% {
+    transform: perspective(100px) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(100px) rotateY(55deg);
+  }
+}
+
+/* Matrix */
+.matrix {
+  animation: anim-matrix 3s ease-in-out infinite;
+  background: #993556;
+}
+
+@keyframes anim-matrix {
+  0%,
+  100% {
+    transform: matrix(1, 0, 0, 1, 0, 0);
+  }
+  33% {
+    transform: matrix(1.3, 0.3, -0.2, 1.1, 14, -6);
+  }
+  66% {
+    transform: matrix(0.9, -0.2, 0.4, 0.9, -10, 8);
+  }
+}
+
+/* Chained */
+.chained {
+  animation: anim-chained 3s ease-in-out infinite;
+  background: #3b6d11;
+}
+
+@keyframes anim-chained {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateX(30px) rotate(45deg) scale(1.3);
+  }
+}
+
+label {
+  font-size: 13px;
+  color: #333;
+  min-width: 160px;
+}
+
+code {
+  font-size: 12px;
+  background: #e8e8e8;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #333;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 2rem 0;
+}
