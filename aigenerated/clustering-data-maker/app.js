@@ -106,12 +106,15 @@ function makeMoons(count, noise) {
   return Array.from({ length: count }, (_, index) => {
     const label = index % 2;
     const angle = random() * Math.PI;
-    const offset = label === 0 ? 0 : 0.5;
-    const x = Math.cos(angle) * 0.28 + offset;
-    const y = Math.sin(angle) * 0.28 + (label === 0 ? 0.12 : -0.12);
+    const x =
+      label === 0
+        ? 0.32 + Math.cos(angle) * 0.22
+        : 0.68 - Math.cos(angle) * 0.22;
+    const y =
+      label === 0 ? 0.48 + Math.sin(angle) * 0.2 : 0.52 - Math.sin(angle) * 0.2;
     return {
-      x: 0.25 + x + randomNormal() * noise * 0.45,
-      y: 0.5 + y + randomNormal() * noise * 0.45,
+      x: x + randomNormal() * noise * 0.45,
+      y: y + randomNormal() * noise * 0.45,
       label,
     };
   });
@@ -277,6 +280,9 @@ function setMode(nextMode) {
   $("paintControls").classList.toggle("hidden", mode !== "paint");
   $("gaussianHelp").classList.toggle("hidden", mode !== "blobs");
   $("resetCentersButton").classList.toggle("hidden", mode !== "blobs");
+  document.querySelectorAll(".label-control").forEach((control) => {
+    control.classList.toggle("hidden", mode === "moons");
+  });
   document.querySelectorAll(".rings-only").forEach((control) => {
     control.classList.toggle("hidden", mode !== "rings");
   });
